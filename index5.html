@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIPS-Attendance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Styles for Background Image and Glass Effect -->
+    <style>
+        /* Sets a high-quality background image for the whole page */
+        body {
+            background-image: url('https://vips.edu/assets/HomeImage-58a84385.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keeps the background still while scrolling */
+            font-family: 'Inter', sans-serif;
+        }
+        /* A simple style for a loading spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Support for Inter font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- This is the main container that will hold all our pages -->
+    <div id="app-container" class="container mx-auto p-4 md:p-8 min-h-screen flex items-center justify-center">
+
+        <!-- ====================================================== -->
+        <!-- LANDING PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-landing" class="">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl text-center max-w-2xl mx-auto">
+                <div class="flex justify-center items-center gap-4 mb-4">
+                    <div class="bg-white p-2 rounded-lg shadow">
+                        <img src="C:\Users\BRIJESH YADAV\Downloads\DROP IT HERE\VIPS_Logo.png" alt="VIPS Logo" class="h-12 w-12 object-contain">
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="h-12 w-12 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L1 7.5V12.5C1 17.52 5.58 22 12 22C18.42 22 23 17.52 23 12.5V7.5L12 2ZM12 4.43L19.92 9.05L12 13.68L4.08 9.05L12 4.43ZM12 15.68L19.92 11.05V12.5C19.92 16.41 16.33 20 12 20C7.67 20 4.08 16.41 4.08 12.5V11.05L12 15.68Z" />
+                            <path d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 2L1 7.5l11 5.5 11-5.5L12 2z"/>
+                        </svg>
+                        <span class="text-3xl font-bold text-gray-800 ml-2">UniGiggles</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl font-bold text-gray-900 mb-2 mt-4">Attendance Management</h1>
+                <p class="text-gray-600 mb-8">Built for <b>Students</b>, Trusted by <b>Teachers</b></p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="showPage('page-student-login')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg">Student Login</button>
+                    <button onclick="showPage('page-teacher-login')" class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg">Teacher Login</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ====================================================== -->
+        <!-- STUDENT LOGIN PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-student-login" class="hidden">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl max-w-md mx-auto">
+                <div class="flex justify-center items-center mb-6">
+                    <svg class="h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 2L1 7.5l11 5.5 11-5.5L12 2z"/></svg>
+                    <h2 class="text-2xl font-bold text-center ml-2">Student Login</h2>
+                </div>
+                <form id="student-login-form">
+                    <div class="mb-4">
+                        <label for="student-enrollment" class="block text-gray-700 font-medium mb-2">Enrollment Number</label>
+                        <input type="text" id="student-enrollment" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white/50" placeholder="e.g., 0123BCA001" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="student-dob" class="block text-gray-700 font-medium mb-2">Date of Birth</label>
+                        <input type="date" id="student-dob" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white/50" required>
+                    </div>
+                    <div id="student-login-error" class="text-red-600 font-bold text-center mb-4 hidden"></div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 shadow-lg">Login</button>
+                </form>
+                 <button onclick="showPage('page-landing')" class="mt-4 w-full text-center text-blue-700 font-semibold hover:underline">Back to Home</button>
+            </div>
+        </div>
+        
+        <!-- ====================================================== -->
+        <!-- TEACHER LOGIN PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-teacher-login" class="hidden">
+             <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl max-w-md mx-auto">
+                <div class="flex justify-center items-center mb-6">
+                    <svg class="h-10 w-10 text-gray-700" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    <h2 class="text-2xl font-bold text-center ml-2">Teacher Login</h2>
+                </div>
+                <form id="teacher-login-form">
+                    <div class="mb-4">
+                        <label for="teacher-id" class="block text-gray-700 font-medium mb-2">Teacher Unique ID</label>
+                        <input type="text" id="teacher-id" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 bg-white/50" placeholder="e.g., TEACH001" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="teacher-password" class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" id="teacher-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 bg-white/50" required>
+                    </div>
+                    <div id="teacher-login-error" class="text-red-600 font-bold text-center mb-4 hidden"></div>
+                    <button type="submit" class="w-full bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-4 rounded-lg transition duration-300 shadow-lg">Login</button>
+                </form>
+                 <button onclick="showPage('page-landing')" class="mt-4 w-full text-center text-gray-800 font-semibold hover:underline">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- STUDENT DASHBOARD PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-student-dashboard" class="hidden w-full max-w-4xl">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Student Dashboard</h2>
+                        <p id="student-welcome-name" class="text-gray-600"></p>
+                    </div>
+                    <button onclick="logout()" class="mt-4 sm:mt-0 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Logout</button>
+                </div>
+                <div class="bg-blue-100/80 border-l-4 border-blue-500 text-blue-800 p-4 rounded-lg mb-6 shadow">
+                    <p class="font-bold">Overall Attendance</p>
+                    <p id="student-attendance-percentage" class="text-4xl font-bold">--%</p>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Daily Timetable & Attendance</h3>
+                <div class="mb-4">
+                    <label for="student-date-picker" class="font-medium">Select Date:</label>
+                    <input type="date" id="student-date-picker" class="p-2 border rounded-lg">
+                </div>
+                <div class="overflow-x-auto rounded-lg border">
+                    <table class="min-w-full bg-white">
+                        <thead class="bg-gray-200">
+                            <tr>
+                                <th class="py-3 px-4 border-b text-left">Subject</th>
+                                <th class="py-3 px-4 border-b text-left">Timing</th>
+                                <th class="py-3 px-4 border-b text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-attendance-table"></tbody>
+                    </table>
+                     <div id="student-table-loader" class="flex justify-center p-8 hidden"><div class="loader"></div></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ====================================================== -->
+        <!-- TEACHER DASHBOARD & OTHER PAGES -->
+        <!-- ====================================================== -->
+        <div id="page-teacher-dashboard" class="hidden w-full max-w-5xl">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl">
+                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Teacher Dashboard</h2>
+                        <p id="teacher-welcome-name" class="text-gray-600"></p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex flex-wrap gap-2">
+                         <button onclick="showPage('page-create-timetable')" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Create Timetable</button>
+                         <button onclick="showPage('page-edit-timetable')" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Edit Timetable</button>
+                         <button id="edit-last-attendance-btn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Edit Last Attendance</button>
+                         <button onclick="showPage('page-holiday')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Mark Holiday</button>
+                         <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg">Logout</button>
+                    </div>
+                </div>
+                
+                <h3 class="text-xl font-bold mb-4 text-gray-700">Mark or Edit Attendance</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 p-4 bg-gray-50/80 rounded-lg border">
+                    <div><label class="font-medium text-sm">Course</label><select id="teacher-course-select" class="w-full mt-1 p-2 border rounded-lg"><option>BCA</option><option>BTech</option></select></div>
+                    <div><label class="font-medium text-sm">Semester</label><select id="teacher-semester-select" class="w-full mt-1 p-2 border rounded-lg"><option>1</option><option>2</option><option>3</option></select></div>
+                    <div><label class="font-medium text-sm">Section</label><select id="teacher-section-select" class="w-full mt-1 p-2 border rounded-lg"><option>A</option><option>B</option></select></div>
+                    <div><label class="font-medium text-sm">Date</label><input type="date" id="teacher-date-select" class="w-full mt-1 p-2 border rounded-lg"></div>
+                </div>
+                <button id="fetch-students-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg mb-4 shadow-lg">Fetch Students</button>
+
+                <form id="attendance-marking-form">
+                    <div id="teacher-student-list" class="overflow-x-auto rounded-lg border"></div>
+                    <div id="teacher-list-loader" class="flex justify-center p-8 hidden"><div class="loader"></div></div>
+                    <div id="attendance-submit-section" class="mt-6 text-right hidden">
+                         <div id="attendance-submit-success" class="text-green-600 font-bold text-center mb-4 hidden"></div>
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg">Submit Attendance</button>
+                    </div>
+                </form>
+
+                <hr class="my-8 border-gray-300">
+
+                <h3 class="text-xl font-bold mb-4 text-gray-700">View Past Attendance</h3>
+                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 p-4 bg-gray-50/80 rounded-lg border">
+                    <div><label class="font-medium text-sm">Course</label><select id="view-course-select" class="w-full mt-1 p-2 border rounded-lg"><option>BCA</option><option>BTech</option></select></div>
+                    <div><label class="font-medium text-sm">Semester</label><select id="view-semester-select" class="w-full mt-1 p-2 border rounded-lg"><option>1</option><option>2</option><option>3</option></select></div>
+                    <div><label class="font-medium text-sm">Section</label><select id="view-section-select" class="w-full mt-1 p-2 border rounded-lg"><option>A</option><option>B</option></select></div>
+                    <div><label class="font-medium text-sm">Date</label><input type="date" id="view-date-select" class="w-full mt-1 p-2 border rounded-lg"></div>
+                </div>
+                <button id="view-attendance-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg mb-4 shadow-lg">View Attendance</button>
+                <div id="view-attendance-list" class="overflow-x-auto rounded-lg border"></div>
+                <div id="view-list-loader" class="flex justify-center p-8 hidden"><div class="loader"></div></div>
+            </div>
+        </div>
+
+        <div id="page-holiday" class="hidden">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl max-w-md mx-auto">
+                <h2 class="text-2xl font-bold text-center mb-6">Mark a Holiday</h2>
+                <form id="holiday-form">
+                    <div class="mb-4">
+                        <label for="holiday-date" class="block text-gray-700 font-medium mb-2">Select Date</label>
+                        <input type="date" id="holiday-date" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                    <div id="holiday-success" class="text-green-600 font-bold text-center mb-4 hidden"></div>
+                    <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg">Mark as Holiday</button>
+                </form>
+                 <button onclick="showPage('page-teacher-dashboard')" class="mt-4 w-full text-center text-blue-700 font-semibold hover:underline">Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- CREATE TIMETABLE PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-create-timetable" class="hidden w-full max-w-4xl">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Create Timetable</h2>
+                <form id="create-timetable-form">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-4 bg-gray-50/80 rounded-lg border">
+                        <div><label class="font-medium text-sm">Course</label><select id="create-timetable-course-select" class="w-full mt-1 p-2 border rounded-lg"><option>BCA</option><option>BTech</option></select></div>
+                        <div><label class="font-medium text-sm">Semester</label><select id="create-timetable-semester-select" class="w-full mt-1 p-2 border rounded-lg"><option>1</option><option>2</option><option>3</option></select></div>
+                        <div><label class="font-medium text-sm">Section</label><select id="create-timetable-section-select" class="w-full mt-1 p-2 border rounded-lg"><option>A</option><option>B</option></select></div>
+                    </div>
+                    <div class="mb-6 p-4 bg-gray-50/80 rounded-lg border">
+                        <div class="flex items-center gap-6 mb-4">
+                            <label class="flex items-center"><input type="radio" name="create-date-type" value="single" class="mr-2" checked> Single Date</label>
+                            <label class="flex items-center"><input type="radio" name="create-date-type" value="range" class="mr-2"> Date Range</label>
+                        </div>
+                        <div id="create-single-date-container">
+                            <label class="font-medium text-sm">Date</label>
+                            <input type="date" id="create-timetable-single-date" class="w-full mt-1 p-2 border rounded-lg">
+                        </div>
+                        <div id="create-date-range-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="font-medium text-sm">Start Date</label><input type="date" id="create-timetable-start-date" class="w-full mt-1 p-2 border rounded-lg"></div>
+                            <div><label class="font-medium text-sm">End Date</label><input type="date" id="create-timetable-end-date" class="w-full mt-1 p-2 border rounded-lg"></div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-gray-700">Subjects & Timings</h3>
+                    <div id="create-timetable-entries-container" class="space-y-4 mb-4"></div>
+                    <button type="button" id="create-add-subject-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg mb-6">Add Subject</button>
+                    
+                    <div id="create-timetable-submit-success" class="text-green-600 font-bold text-center mb-4 hidden"></div>
+                    <div class="flex justify-end gap-4">
+                        <button type="button" onclick="showPage('page-teacher-dashboard')" class="text-gray-800 font-semibold hover:underline">Back to Dashboard</button>
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg">Save Timetable</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- ====================================================== -->
+        <!-- EDIT TIMETABLE PAGE -->
+        <!-- ====================================================== -->
+        <div id="page-edit-timetable" class="hidden w-full max-w-4xl">
+            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Edit Timetable</h2>
+                <form id="edit-timetable-form">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 p-4 bg-gray-50/80 rounded-lg border items-end">
+                        <div><label class="font-medium text-sm">Course</label><select id="edit-timetable-course-select" class="w-full mt-1 p-2 border rounded-lg"><option>BCA</option><option>BTech</option></select></div>
+                        <div><label class="font-medium text-sm">Semester</label><select id="edit-timetable-semester-select" class="w-full mt-1 p-2 border rounded-lg"><option>1</option><option>2</option><option>3</option></select></div>
+                        <div><label class="font-medium text-sm">Section</label><select id="edit-timetable-section-select" class="w-full mt-1 p-2 border rounded-lg"><option>A</option><option>B</option></select></div>
+                        <div><label class="font-medium text-sm">Date</label><input type="date" id="edit-timetable-date" class="w-full mt-1 p-2 border rounded-lg"></div>
+                    </div>
+                    <button type="button" id="fetch-timetable-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg mb-4 shadow-lg">Fetch Timetable</button>
+                    <div id="edit-timetable-loader" class="hidden"><div class="loader"></div></div>
+
+                    <div id="edit-timetable-editor" class="hidden">
+                        <h3 class="text-xl font-bold mb-4 text-gray-700">Subjects & Timings</h3>
+                        <div id="edit-timetable-entries-container" class="space-y-4 mb-4"></div>
+                        <button type="button" id="edit-add-subject-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg mb-6">Add Subject</button>
+                        
+                        <div id="edit-timetable-submit-success" class="text-green-600 font-bold text-center mb-4 hidden"></div>
+                        <div class="flex justify-end gap-4">
+                            <button type="button" onclick="showPage('page-teacher-dashboard')" class="text-gray-800 font-semibold hover:underline">Back to Dashboard</button>
+                            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg">Save Changes</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- MOCK (FAKE) API ---
+        const mockApi = {
+            _sendRequest: function(endpoint, options = {}) {
+                console.log(`Mock API called: ${endpoint}`, options);
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (endpoint === '/student/login') {
+                            const { enrollment_no, dob } = JSON.parse(options.body);
+                            if (enrollment_no === '0123BCA001' && dob === '2004-05-15') { resolve({ token: 'fake-student-token-123', user: { id: 1, name: 'John Doe', enrollment_no: '0123BCA001' } }); } 
+                            else { reject({ message: 'Invalid credentials or date of birth.' }); }
+                        }
+                        else if (endpoint === '/teacher/login') {
+                            const { teacherId, password } = JSON.parse(options.body);
+                             if (teacherId === 'TEACH001' && password === 'password123') { resolve({ token: 'fake-teacher-token-456', user: { id: 101, name: 'Dr. Smith', teacherId: 'TEACH001' } }); }
+                             else { reject({ message: 'Invalid Teacher ID or password.' }); }
+                        }
+                        else if (endpoint === '/student/attendance') { resolve([{ date: '2024-03-01', subject: 'Data Structures', status: 'Present' }]); }
+                        else if (endpoint.startsWith('/student/timetable')) {
+                            const date = new URLSearchParams(endpoint.split('?')[1]).get('date');
+                            if (date === '2025-09-12') {
+                                resolve([ { subject: 'Special Friday Seminar', timing: '09:30 AM - 11:00 AM', status: 'Not Marked' }, { subject: 'Project Work', timing: '11:00 AM - 01:00 PM', status: 'Not Marked' }, ]);
+                            } else {
+                                resolve([ { subject: 'Data Structures', timing: '09:00 AM - 10:00 AM', status: 'Present' }, { subject: 'Algorithms', timing: '10:00 AM - 11:00 AM', status: 'Absent' }, { subject: 'Database Systems', timing: '11:00 AM - 12:00 PM', status: 'Not Marked' }, { subject: 'Operating Systems', timing: '01:00 PM - 02:00 PM', status: 'Present' }, ]);
+                            }
+                        }
+                        else if(endpoint.startsWith('/teacher/timetable/get')) {
+                            resolve([ {subject: 'Existing Subject 1', startTime: '09:00 AM'}, {subject: 'Existing Subject 2', startTime: '11:00 AM'} ]);
+                        }
+                        else if (endpoint.startsWith('/class/students')) { resolve([{ id: 1, name: 'John Doe', enrollment_no: '0123BCA001' }, { id: 2, name: 'Jane Smith', enrollment_no: '0123BCA002' }]); }
+                        else if (endpoint.startsWith('/attendance/view')) { resolve([{ id: 1, name: 'John Doe', enrollment_no: '0123BCA001', status: 'Present' }]); }
+                        else if (endpoint === '/attendance/last') { resolve({ classDetails: { course: 'BCA', semester: '3', section: 'A', date: '2025-09-09' }, records: [ { id: 1, name: 'John Doe', enrollment_no: '0123BCA001', status: 'Present' }] }); }
+                        else if (endpoint === '/attendance/mark') { resolve({ message: 'Attendance submitted successfully!' }); }
+                        else if (endpoint === '/holidays/mark') { resolve({ message: 'Date marked as a holiday successfully!' }); }
+                        else if (endpoint === '/timetable/save') { resolve({ message: 'Timetable saved successfully!' }); }
+                        else { reject({ message: 'Endpoint not found in mock API' }); }
+                    }, 500);
+                });
+            },
+            studentLogin: function(d) { return this._sendRequest('/student/login', { body: JSON.stringify(d) }); },
+            getStudentAttendance: function() { return this._sendRequest('/student/attendance'); },
+            getTimetableForDate: function(date) { return this._sendRequest(`/student/timetable?date=${date}`); },
+            teacherLogin: function(d) { return this._sendRequest('/teacher/login', { body: JSON.stringify(d) }); },
+            getStudentsForClass: function(c, s, se) { return this._sendRequest(`/class/students?course=${c}&semester=${s}&section=${se}`); },
+            getAttendanceForClass: function(d, c, s, se) { return this._sendRequest(`/attendance/view?date=${d}&course=${c}&semester=${s}&section=${se}`); },
+            getLastAttendance: function() { return this._sendRequest('/attendance/last'); },
+            getTimetableForEdit: function(d, c, s, se) { return this._sendRequest(`/teacher/timetable/get?date=${d}&course=${c}&semester=${s}&section=${se}`); },
+            markAttendance: function(d) { return this._sendRequest('/attendance/mark', { method: 'POST', body: JSON.stringify(d) }); },
+            markHoliday: function(d) { return this._sendRequest('/holidays/mark', { method: 'POST', body: JSON.stringify(d) }); },
+            saveTimetable: function(d) { return this._sendRequest('/timetable/save', { method: 'POST', body: JSON.stringify(d) }); }
+        };
+
+        const api = mockApi; 
+
+        // --- DOM ELEMENT REFERENCES ---
+        const pages = document.querySelectorAll('#app-container > div');
+        const studentLoginForm = document.getElementById('student-login-form'), studentEnrollmentInput = document.getElementById('student-enrollment'), studentDobInput = document.getElementById('student-dob'), studentLoginError = document.getElementById('student-login-error');
+        const teacherLoginForm = document.getElementById('teacher-login-form'), teacherIdInput = document.getElementById('teacher-id'), teacherPasswordInput = document.getElementById('teacher-password'), teacherLoginError = document.getElementById('teacher-login-error');
+        const studentWelcomeName = document.getElementById('student-welcome-name'), studentAttendancePercentage = document.getElementById('student-attendance-percentage'), studentAttendanceTable = document.getElementById('student-attendance-table'), studentTableLoader = document.getElementById('student-table-loader'), studentDatePicker = document.getElementById('student-date-picker');
+        const teacherWelcomeName = document.getElementById('teacher-welcome-name'), fetchStudentsBtn = document.getElementById('fetch-students-btn'), teacherStudentList = document.getElementById('teacher-student-list'), teacherListLoader = document.getElementById('teacher-list-loader'), attendanceSubmitSection = document.getElementById('attendance-submit-section'), attendanceMarkingForm = document.getElementById('attendance-marking-form'), attendanceSubmitSuccess = document.getElementById('attendance-submit-success'), editLastAttendanceBtn = document.getElementById('edit-last-attendance-btn');
+        const holidayForm = document.getElementById('holiday-form'), holidayDateInput = document.getElementById('holiday-date'), holidaySuccess = document.getElementById('holiday-success');
+        const viewAttendanceBtn = document.getElementById('view-attendance-btn'), viewAttendanceList = document.getElementById('view-attendance-list'), viewListLoader = document.getElementById('view-list-loader');
+        const createTimetableForm = document.getElementById('create-timetable-form'), createTimetableEntriesContainer = document.getElementById('create-timetable-entries-container'), createAddSubjectBtn = document.getElementById('create-add-subject-btn'), createTimetableSubmitSuccess = document.getElementById('create-timetable-submit-success');
+        const createDateTypeRadios = document.querySelectorAll('input[name="create-date-type"]'), createSingleDateContainer = document.getElementById('create-single-date-container'), createDateRangeContainer = document.getElementById('create-date-range-container');
+        const editTimetableForm = document.getElementById('edit-timetable-form'), fetchTimetableBtn = document.getElementById('fetch-timetable-btn'), editTimetableEditor = document.getElementById('edit-timetable-editor'), editTimetableEntriesContainer = document.getElementById('edit-timetable-entries-container'), editAddSubjectBtn = document.getElementById('edit-add-subject-btn'), editTimetableSubmitSuccess = document.getElementById('edit-timetable-submit-success'), editTimetableLoader = document.getElementById('edit-timetable-loader');
+        
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('teacher-date-select').value = today;
+        document.getElementById('view-date-select').value = today;
+        document.getElementById('create-timetable-single-date').value = today;
+        document.getElementById('edit-timetable-date').value = today;
+        studentDatePicker.value = today;
+
+        function showPage(pageId) { pages.forEach(page => page.id === pageId ? page.classList.remove('hidden') : page.classList.add('hidden')); }
+        function logout() { localStorage.clear(); location.reload(); }
+
+        studentLoginForm.addEventListener('submit', async (e) => { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Logging in...'; studentLoginError.classList.add('hidden'); try { const res = await api.studentLogin({enrollment_no: studentEnrollmentInput.value, dob: studentDobInput.value}); localStorage.setItem('authToken', res.token); localStorage.setItem('user', JSON.stringify(res.user)); await loadStudentDashboard(); showPage('page-student-dashboard'); } catch (err) { studentLoginError.textContent = err.message; studentLoginError.classList.remove('hidden'); } finally { btn.disabled = false; btn.textContent = 'Login'; } });
+        teacherLoginForm.addEventListener('submit', async (e) => { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Logging in...'; teacherLoginError.classList.add('hidden'); try { const res = await api.teacherLogin({teacherId: teacherIdInput.value, password: teacherPasswordInput.value}); localStorage.setItem('authToken', res.token); localStorage.setItem('user', JSON.stringify(res.user)); loadTeacherDashboard(); showPage('page-teacher-dashboard'); } catch (err) { teacherLoginError.textContent = err.message; teacherLoginError.classList.remove('hidden'); } finally { btn.disabled = false; btn.textContent = 'Login'; } });
+
+        studentDatePicker.addEventListener('change', () => loadStudentDashboard(false));
+        async function loadStudentDashboard(loadOverall = true) {
+            const user = JSON.parse(localStorage.getItem('user'));
+            studentWelcomeName.textContent = `Welcome, ${user.name}! (${user.enrollment_no})`;
+            studentTableLoader.classList.remove('hidden'); 
+            studentAttendanceTable.innerHTML = '';
+            
+            if (loadOverall) { try { const records = await api.getStudentAttendance(); let present = records.filter(r => r.status === 'Present').length; studentAttendancePercentage.textContent = `${records.length > 0 ? ((present / records.length) * 100).toFixed(2) : 0}%`; } catch (err) { studentAttendancePercentage.textContent = 'Error'; } }
+
+            try {
+                const timetable = await api.getTimetableForDate(studentDatePicker.value);
+                if(timetable.length > 0) {
+                    timetable.forEach(item => { let statusClass = 'bg-gray-200 text-gray-800'; if (item.status === 'Present') statusClass = 'bg-green-200 text-green-800'; if (item.status === 'Absent') statusClass = 'bg-red-200 text-red-800'; studentAttendanceTable.innerHTML += `<tr class="hover:bg-gray-50"><td class="py-2 px-4 border-b text-left">${item.subject}</td><td class="py-2 px-4 border-b text-left">${item.timing}</td><td class="py-2 px-4 border-b text-center"><span class="px-2 py-1 rounded-full text-xs font-semibold ${statusClass}">${item.status}</span></td></tr>`; });
+                } else { studentAttendanceTable.innerHTML = `<tr><td colspan="3" class="text-center p-4">No timetable found for this date.</td></tr>`; }
+            } catch (err) { studentAttendanceTable.innerHTML = `<tr><td colspan="3" class="text-center text-red-500 p-4">${err.message}</td></tr>`; } 
+            finally { studentTableLoader.classList.add('hidden'); }
+        }
+
+        function loadTeacherDashboard() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            teacherWelcomeName.textContent = `Welcome, ${user.name}!`;
+            teacherStudentList.innerHTML = ''; viewAttendanceList.innerHTML = ''; attendanceSubmitSection.classList.add('hidden');
+            createTimetableEntriesContainer.innerHTML = ''; addTimetableEntry('create');
+        }
+        fetchStudentsBtn.addEventListener('click', async () => { teacherListLoader.classList.remove('hidden'); teacherStudentList.innerHTML = ''; attendanceSubmitSection.classList.add('hidden'); const course = document.getElementById('teacher-course-select').value; const semester = document.getElementById('teacher-semester-select').value; const section = document.getElementById('teacher-section-select').value; try { const students = await api.getStudentsForClass(course, semester, section); renderEditableStudentList(students); } catch (err) { teacherStudentList.innerHTML = `<p class="text-center text-red-500 p-4">${err.message}</p>`; } finally { teacherListLoader.classList.add('hidden'); } });
+        attendanceMarkingForm.addEventListener('submit', async (e) => { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Submitting...'; const date = document.getElementById('teacher-date-select').value; const records = []; teacherStudentList.querySelectorAll('tr[data-student-id]').forEach(row => { records.push({ studentId: row.dataset.studentId, status: row.querySelector(`input[name="status-${row.dataset.studentId}"]:checked`).value }); }); try { const res = await api.markAttendance({ date, records }); attendanceSubmitSuccess.textContent = res.message; attendanceSubmitSuccess.classList.remove('hidden'); setTimeout(() => attendanceSubmitSuccess.classList.add('hidden'), 3000); } catch (err) { alert(err.message); } finally { btn.disabled = false; btn.textContent = 'Submit Attendance'; } });
+        holidayForm.addEventListener('submit', async (e) => { e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; try { const res = await api.markHoliday({date: holidayDateInput.value}); holidaySuccess.textContent = res.message; holidaySuccess.classList.remove('hidden'); setTimeout(() => holidaySuccess.classList.add('hidden'), 3000); } catch (err) { alert(err.message); } finally { btn.disabled = false; } });
+        editLastAttendanceBtn.addEventListener('click', async () => { const btn = editLastAttendanceBtn; btn.disabled = true; btn.textContent = 'Fetching...'; teacherListLoader.classList.remove('hidden'); teacherStudentList.innerHTML = ''; attendanceSubmitSection.classList.add('hidden'); try { const { classDetails, records } = await api.getLastAttendance(); document.getElementById('teacher-course-select').value = classDetails.course; document.getElementById('teacher-semester-select').value = classDetails.semester; document.getElementById('teacher-section-select').value = classDetails.section; document.getElementById('teacher-date-select').value = classDetails.date; renderEditableStudentList(records); } catch(err) { teacherStudentList.innerHTML = `<p class="text-center text-red-500 p-4">${err.message}</p>`; } finally { teacherListLoader.classList.add('hidden'); btn.disabled = false; btn.textContent = 'Edit Last Attendance'; } });
+        viewAttendanceBtn.addEventListener('click', async () => { viewListLoader.classList.remove('hidden'); viewAttendanceList.innerHTML = ''; const course = document.getElementById('view-course-select').value; const semester = document.getElementById('view-semester-select').value; const section = document.getElementById('view-section-select').value; const date = document.getElementById('view-date-select').value; try { const students = await api.getAttendanceForClass(date, course, semester, section); if (students.length > 0) { let rows = `<table class="min-w-full bg-white"><thead class="bg-gray-200"><tr><th class="py-2 px-4 border-b text-left">Enrollment No.</th><th class="py-2 px-4 border-b text-left">Name</th><th class="py-2 px-4 border-b text-center">Status</th></tr></thead><tbody>`; students.forEach(s => { rows += `<tr class="hover:bg-gray-50"><td class="py-2 px-4 border-b">${s.enrollment_no}</td><td class="py-2 px-4 border-b">${s.name}</td><td class="py-2 px-4 border-b text-center"><span class="px-2 py-1 rounded-full text-xs font-semibold ${s.status === 'Present' ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'}">${s.status}</span></td></tr>`; }); viewAttendanceList.innerHTML = rows + `</tbody></table>`; } else { viewAttendanceList.innerHTML = `<p class="text-center text-gray-500 p-4">No attendance record found.</p>`; } } catch (err) { viewAttendanceList.innerHTML = `<p class="text-center text-red-500 p-4">${err.message}</p>`; } finally { viewListLoader.classList.add('hidden'); } });
+        function renderEditableStudentList(students) { if (students.length > 0) { let rows = `<table class="min-w-full bg-white"><thead class="bg-gray-200"><tr><th class="py-2 px-4 border-b text-left">Enrollment No.</th><th class="py-2 px-4 border-b text-left">Name</th><th class="py-2 px-4 border-b text-center">Mark Attendance</th></tr></thead><tbody>`; students.forEach(s => { const isPresent = s.status === 'Present', isAbsent = s.status === 'Absent'; rows += `<tr data-student-id="${s.id}" class="hover:bg-gray-50"><td class="py-2 px-4 border-b">${s.enrollment_no}</td><td class="py-2 px-4 border-b">${s.name}</td><td class="py-2 px-4 border-b text-center"><div class="flex justify-center gap-4"><label class="flex items-center cursor-pointer"><input type="radio" name="status-${s.id}" value="Present" class="mr-1" ${isPresent || !isAbsent ? 'checked' : ''}> Present</label><label class="flex items-center cursor-pointer"><input type="radio" name="status-${s.id}" value="Absent" class="mr-1" ${isAbsent ? 'checked' : ''}> Absent</label></div></td></tr>`; }); teacherStudentList.innerHTML = rows + `</tbody></table>`; attendanceSubmitSection.classList.remove('hidden'); } else { teacherStudentList.innerHTML = `<p class="text-center text-gray-500 p-4">No students found.</p>`; } }
+        
+        // --- TIMETABLE LOGIC (CREATE & EDIT) ---
+        function generateAmPmTimeSelectors() { let hourOptions = ''; for(let i=1; i<=12; i++) hourOptions += `<option value="${i}">${String(i).padStart(2,'0')}</option>`; return `<select class="start-hour w-full p-2 border rounded-lg">${hourOptions}</select><select class="start-ampm w-full p-2 border rounded-lg"><option>AM</option><option>PM</option></select>`; }
+        function addTimetableEntry(type, data = {}) {
+            const container = type === 'create' ? createTimetableEntriesContainer : editTimetableEntriesContainer;
+            const entryId = Date.now();
+            const wrapper = document.createElement('div');
+            wrapper.className = "flex items-center gap-2";
+            wrapper.innerHTML = `<div id="entry-${entryId}" class="timetable-entry-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center flex-grow"> <div class="md:col-span-2"><label class="font-medium text-sm">Subject Name</label><input type="text" class="subject-name w-full mt-1 p-2 border rounded-lg" required></div> <div><label class="font-medium text-sm">Start Time</label><div class="flex gap-1">${generateAmPmTimeSelectors()}</div></div> <div><label class="font-medium text-sm">End Time</label><input type="text" class="end-time w-full mt-1 p-2 border rounded-lg bg-gray-100" readonly></div> </div> <button type="button" class="bg-red-500 text-white px-2 py-1 rounded text-xs self-end mb-1">X</button>`;
+            
+            if(data.subject) wrapper.querySelector('.subject-name').value = data.subject;
+            if(data.startTime) {
+                const [time, period] = data.startTime.split(' ');
+                const [hour] = time.split(':');
+                wrapper.querySelector('.start-hour').value = parseInt(hour, 10);
+                wrapper.querySelector('.start-ampm').value = period;
+            }
+
+            wrapper.querySelector('button').onclick = () => wrapper.remove();
+            container.appendChild(wrapper);
+            updateEndTime(wrapper.querySelector('.start-hour'));
+        }
+        function updateEndTime(startHourSelect) {
+            const entryRow = startHourSelect.closest('.timetable-entry-row');
+            if (!entryRow) return;
+            const hour = parseInt(entryRow.querySelector('.start-hour').value);
+            const period = entryRow.querySelector('.start-ampm').value;
+            const endTimeInput = entryRow.querySelector('.end-time');
+            
+            let endHour = hour + 1;
+            let endPeriod = period;
+            if (hour === 11) endPeriod = period === 'AM' ? 'PM' : 'AM';
+            if (hour === 12) endHour = 1;
+            
+            endTimeInput.value = `${String(endHour).padStart(2, '0')}:00 ${endPeriod}`;
+        }
+
+        createDateTypeRadios.forEach(radio => radio.addEventListener('change', (e) => { createSingleDateContainer.classList.toggle('hidden', e.target.value !== 'single'); createDateRangeContainer.classList.toggle('hidden', e.target.value !== 'range'); }));
+        createAddSubjectBtn.addEventListener('click', () => addTimetableEntry('create'));
+        createTimetableEntriesContainer.addEventListener('change', (e) => { if (e.target.classList.contains('start-hour') || e.target.classList.contains('start-ampm')) updateEndTime(e.target); });
+        editAddSubjectBtn.addEventListener('click', () => addTimetableEntry('edit'));
+        editTimetableEntriesContainer.addEventListener('change', (e) => { if (e.target.classList.contains('start-hour') || e.target.classList.contains('start-ampm')) updateEndTime(e.target); });
+        
+        async function handleTimetableSave(form, entriesContainer, successElement) {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            successElement.classList.add('hidden');
+
+            const entries = [];
+            entriesContainer.querySelectorAll('.timetable-entry-row').forEach(entry => {
+                const hour = entry.querySelector('.start-hour').value;
+                const period = entry.querySelector('.start-ampm').value;
+                entries.push({ subject: entry.querySelector('.subject-name').value, startTime: `${String(hour).padStart(2, '0')}:00 ${period}`, endTime: entry.querySelector('.end-time').value });
+            });
+            const isCreateForm = form.id === 'create-timetable-form';
+            const timetableData = {
+                course: document.getElementById(`${isCreateForm ? 'create' : 'edit'}-timetable-course-select`).value,
+                semester: document.getElementById(`${isCreateForm ? 'create' : 'edit'}-timetable-semester-select`).value,
+                section: document.getElementById(`${isCreateForm ? 'create' : 'edit'}-timetable-section-select`).value,
+                dateType: isCreateForm ? document.querySelector('input[name="create-date-type"]:checked').value : 'single',
+                singleDate: isCreateForm ? document.getElementById('create-timetable-single-date').value : document.getElementById('edit-timetable-date').value,
+                startDate: isCreateForm ? document.getElementById('create-timetable-start-date').value : '',
+                endDate: isCreateForm ? document.getElementById('create-timetable-end-date').value : '',
+                entries
+            };
+
+            try {
+                const res = await api.saveTimetable(timetableData);
+                successElement.textContent = res.message;
+                successElement.classList.remove('hidden');
+                setTimeout(() => successElement.classList.add('hidden'), 3000);
+            } catch (err) { alert(err.message); }
+            finally { btn.disabled = false; btn.textContent = isCreateForm ? 'Save Timetable' : 'Save Changes'; }
+        }
+
+        createTimetableForm.addEventListener('submit', (e) => { e.preventDefault(); handleTimetableSave(createTimetableForm, createTimetableEntriesContainer, createTimetableSubmitSuccess); });
+        editTimetableForm.addEventListener('submit', (e) => { e.preventDefault(); handleTimetableSave(editTimetableForm, editTimetableEntriesContainer, editTimetableSubmitSuccess); });
+        
+        fetchTimetableBtn.addEventListener('click', async () => {
+            editTimetableLoader.classList.remove('hidden'); editTimetableEditor.classList.add('hidden'); editTimetableEntriesContainer.innerHTML = '';
+            try {
+                const data = { c: document.getElementById('edit-timetable-course-select').value, s: document.getElementById('edit-timetable-semester-select').value, se: document.getElementById('edit-timetable-section-select').value, d: document.getElementById('edit-timetable-date').value };
+                const timetable = await api.getTimetableForEdit(data.d, data.c, data.s, data.se);
+                if(timetable.length > 0) {
+                    timetable.forEach(entry => addTimetableEntry('edit', entry));
+                } else { addTimetableEntry('edit'); }
+                editTimetableEditor.classList.remove('hidden');
+            } catch (err) { alert(err.message); }
+            finally { editTimetableLoader.classList.add('hidden'); }
+        });
+
+        function initializeApp() { const token = localStorage.getItem('authToken'); const user = localStorage.getItem('user'); if (token && user) { try { const userData = JSON.parse(user); if (userData.enrollment_no) { loadStudentDashboard(); showPage('page-student-dashboard'); } else if (userData.teacherId) { loadTeacherDashboard(); showPage('page-teacher-dashboard'); } else { logout(); } } catch (e) { logout(); } } else { showPage('page-landing'); } }
+        
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
